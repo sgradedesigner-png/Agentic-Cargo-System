@@ -1,0 +1,12 @@
+{
+  "name": "@cargo-ai/worker",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node --experimental-strip-types src/index.ts",
+    "build": "node -e \"console.log('worker build placeholder')\"",
+    "lint": "node -e \"console.log('worker lint placeholder')\"",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "node -e \"console.log('worker test placeholder')\""
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@cargo-ai/domain",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "lint": "node -e \"console.log('domain lint placeholder')\"",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "node -e \"console.log('domain test placeholder')\""
+  }
+}
+

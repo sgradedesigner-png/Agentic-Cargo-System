@@ -1,0 +1,401 @@
+/* =====================================================
+   Copilot-style Cards for Obsidian (FINAL)
+   - Insights cards (2-up + last full-width)
+   - Timeline cards (vertical line + markers + hover highlight)
+   - Optional wide note via YAML: cssclasses: copilot-wide
+   ===================================================== */
+
+/* ---------- Base Variables ---------- */
+:root {
+  --accent: #7385ff;
+
+  --bg-card: #f5f7fa;
+  --bg-hover: #ebefff;
+
+  --text-title: #424242;
+  --text-sub: #424242;
+
+  --border: #e0e0e0;
+  --radius: 14px;
+
+  --shadow: 0 2px 10px rgba(0,0,0,0.06);
+  --hover-shadow: 0 4px 14px rgba(0,0,0,0.10);
+
+  --font: "Segoe UI", system-ui, Roboto, sans-serif;
+}
+
+/* ---------- Dark Mode (Obsidian) ---------- */
+.theme-dark {
+  --bg-card: #1e2030;     /* page-аас ялгарах dark card */
+  --bg-hover: #252840;
+
+  --text-title: #e8ecff;
+  --text-sub: #b0b8d8;
+
+  --border: #2e3255;
+
+  --shadow: 0 4px 16px rgba(0,0,0,0.55);
+  --hover-shadow:
+    0 0 0 2px rgba(115,133,255,0.75),
+    0 8px 28px rgba(115,133,255,0.30);
+}
+
+/* fallback: зарим орчинд theme-dark selector ажиллахгүй үед */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-card: #1e2030;
+    --bg-hover: #252840;
+    --text-title: #e8ecff;
+    --text-sub: #b0b8d8;
+    --border: #2e3255;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+    --hover-shadow:
+      0 0 0 2px rgba(115,133,255,0.55),
+      0 8px 28px rgba(115,133,255,0.25);
+  }
+}
+
+/* =====================================================
+   OPTIONAL: Make only selected notes wide
+   Use in note YAML (top):
+   ---
+   cssclasses: copilot-wide
+   ---
+   ===================================================== */
+.copilot-wide {
+  --file-line-width: 100% !important; /* ихэнх theme */
+  --line-width: 999rem !important;    /* зарим theme (ж. Minimal) */
+}
+.copilot-wide .markdown-preview-section {
+  max-width: 100% !important;
+}
+
+/* =====================================================
+   INSIGHTS — Grid Layout
+   ===================================================== */
+.insights-container,
+.markdown-rendered .insights-container,
+.markdown-preview-view .insights-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+  gap: 16px !important;
+  width: 100%;
+  font-family: var(--font);
+  padding: 4px 0;
+}
+
+/* Last card full width when odd count (Copilot style) */
+.insights-container .insight-card:last-child:nth-child(odd),
+.markdown-rendered .insights-container .insight-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Insight Card Base ---------- */
+.insight-card,
+.markdown-rendered .insight-card,
+.markdown-preview-view .insight-card {
+  background: var(--bg-card) !important;
+
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(115,133,255,0.45);
+
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+
+  position: relative;
+  transition:
+    background    0.22s ease,
+    box-shadow    0.22s ease,
+    transform     0.18s ease,
+    border-color  0.18s ease;
+}
+
+/* ---------- Hover highlight ---------- */
+.insight-card:hover,
+.markdown-rendered .insight-card:hover,
+.markdown-preview-view .insight-card:hover {
+  background: var(--bg-hover) !important;
+  transform: translateY(-3px);
+
+  border-color: rgba(115,133,255,0.95);
+  border-top-color: var(--accent);
+
+  box-shadow: var(--hover-shadow);
+}
+
+/* ---------- Title ---------- */
+.insight-card h4,
+.markdown-rendered .insight-card h4 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-title);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Paragraph ---------- */
+.insight-card p,
+.markdown-rendered .insight-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+/* ---------- Strong ---------- */
+.insight-card p strong,
+.markdown-rendered .insight-card p strong {
+  color: var(--text-title);
+}
+
+/* =====================================================
+   TIMELINE — Copilot-style vertical timeline cards
+   HTML structure expected:
+   <ul class="timeline-container">
+     <li class="timeline-item">
+       <div class="timeline-marker"></div>
+       <div class="timeline-content">...</div>
+     </li>
+   </ul>
+   ===================================================== */
+
+/* container */
+.timeline-container,
+.markdown-rendered .timeline-container,
+.markdown-preview-view .timeline-container {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0 0 0 54px; /* left space for line+dot */
+  position: relative;
+  font-family: var(--font);
+}
+
+/* vertical line */
+.timeline-container::before,
+.markdown-rendered .timeline-container::before,
+.markdown-preview-view .timeline-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;               /* line position */
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(115,133,255,0.35) 10%,
+    rgba(115,133,255,0.35) 90%,
+    transparent 100%
+  );
+}
+
+/* item wrapper */
+.timeline-item,
+.markdown-rendered .timeline-item,
+.markdown-preview-view .timeline-item {
+  position: relative;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+/* marker (dot) */
+.timeline-item .timeline-marker,
+.markdown-rendered .timeline-item .timeline-marker,
+.markdown-preview-view .timeline-item .timeline-marker {
+  position: absolute;
+  left: 26px;
+  top: 20px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid rgba(255,255,255,0.18);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+/* timeline content = a card */
+.timeline-item .timeline-content,
+.markdown-rendered .timeline-item .timeline-content,
+.markdown-preview-view .timeline-item .timeline-content {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(115,133,255,0.35);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+
+  transition:
+    background    0.22s ease,
+    box-shadow    0.22s ease,
+    transform     0.18s ease,
+    border-color  0.18s ease;
+}
+
+/* hover highlight on timeline card */
+.timeline-item .timeline-content:hover,
+.markdown-rendered .timeline-item .timeline-content:hover,
+.markdown-preview-view .timeline-item .timeline-content:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  border-color: rgba(115,133,255,0.90);
+  border-top-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+}
+
+/* timeline heading */
+.timeline-item .timeline-content h4,
+.markdown-rendered .timeline-item .timeline-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--text-title);
+}
+
+/* timeline paragraphs */
+.timeline-item .timeline-content p,
+.markdown-rendered .timeline-item .timeline-content p {
+  margin: 0 0 8px 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+.timeline-item .timeline-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* bold emphasis */
+.timeline-item .timeline-content strong {
+  color: var(--text-title);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .timeline-container,
+  .markdown-rendered .timeline-container {
+    padding-left: 44px;
+  }
+  .timeline-container::before,
+  .markdown-rendered .timeline-container::before {
+    left: 20px;
+  }
+  .timeline-item .timeline-marker {
+    left: 20px;
+  }
+}
+
+/* =====================================================
+   EDIT MODE (Live Preview) FIX — SAFE VERSION
+   Only disable cards in true edit mode
+   ===================================================== */
+
+/* ЗӨВХӨН Live Preview (edit) дээр card style унтарна */
+body.is-live-preview .insight-card,
+body.is-live-preview .timeline-content,
+body.is-live-preview .timeline-item {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+/* Live Preview дээр timeline шугам, marker нуух */
+body.is-live-preview .timeline-container::before,
+body.is-live-preview .timeline-marker {
+  display: none !important;
+}
+
+/* Live Preview дээр list хэвийн байлгах */
+body.is-live-preview .timeline-container {
+  padding-left: 0 !important;
+  list-style: disc !important;
+}
+
+
+/* =====================================================
+   SIMPLE TIMELINE (li-only version)
+   ul.timeline-container > li > h4 + p
+   ===================================================== */
+
+/* timeline li-г card болгох */
+.markdown-rendered ul.timeline-container > li {
+  position: relative;
+  margin: 0 0 18px 0;
+  padding-left: 28px; /* marker зай */
+  list-style: none;
+}
+
+/* marker (dot) */
+.markdown-rendered ul.timeline-container > li::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(115,133,255,0.45);
+}
+
+/* card body */
+.markdown-rendered ul.timeline-container > li {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(115,133,255,0.45);
+
+  padding: 16px 18px 16px 42px;
+  box-shadow: var(--shadow);
+
+  transition:
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* hover */
+.markdown-rendered ul.timeline-container > li:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  border-color: rgba(115,133,255,0.95);
+  box-shadow: var(--hover-shadow);
+}
+
+/* title */
+.markdown-rendered ul.timeline-container > li > h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text-title);
+}
+
+/* paragraph */
+.markdown-rendered ul.timeline-container > li > p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+/* =====================================================
+   EDIT MODE FIX for simple timeline
+   ===================================================== */
+body.is-live-preview ul.timeline-container > li {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 0 0 0 !important;
+  transform: none !important;
+}
+
+body.is-live-preview ul.timeline-container > li::before {
+  display: none !important;
+}

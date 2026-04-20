@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@cargo-ai/config": ["packages/config/src/index.ts"],
+      "@cargo-ai/contracts": ["packages/contracts/src/index.ts"],
+      "@cargo-ai/db": ["packages/db/src/index.ts"],
+      "@cargo-ai/domain": ["packages/domain/src/index.ts"],
+      "@cargo-ai/ai-assist": ["packages/ai-assist/src/index.ts"],
+      "@cargo-ai/ui": ["packages/ui/src/index.ts"]
+    }
+  }
+}
+

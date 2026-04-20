@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@cargo-ai/config": ["../../packages/config/src/index.ts"],
+      "@cargo-ai/contracts": ["../../packages/contracts/src/index.ts"],
+      "@cargo-ai/db": ["../../packages/db/src/index.ts"],
+      "@cargo-ai/domain": ["../../packages/domain/src/index.ts"],
+      "@cargo-ai/ai-assist": ["../../packages/ai-assist/src/index.ts"],
+      "@cargo-ai/ui": ["../../packages/ui/src/index.ts"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "types": ["node"]
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
+}

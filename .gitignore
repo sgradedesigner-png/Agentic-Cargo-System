@@ -1,0 +1,26 @@
+node_modules/
+.next/
+dist/
+coverage/
+.turbo/
+.env
+.env.local
+.env.*.local
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/app.json
+.obsidian/appearance.json
+
+# Build artifacts
+apps/web/.next/
+apps/web/out/
+apps/worker/dist/
+packages/*/dist/
+
+# Secrets
+*.pem
+*.key

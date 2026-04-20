@@ -1,0 +1,11 @@
+{
+  "name": "@cargo-ai/ai-assist",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "lint": "node -e \"console.log('ai-assist lint placeholder')\"",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "node -e \"console.log('ai-assist test placeholder')\""
+  }
+}
+
